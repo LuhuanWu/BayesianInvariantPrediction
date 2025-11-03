@@ -1,0 +1,147 @@
+save_dir: './output/sweep-testvi3' #'./output/sweep'
+
+test: False
+run_one_block: False
+verbose: True
+skip_existing: False
+
+seed: 10
+alg_seed: ${seed}
+bootstrap: False
+
+#target_gene: 'YMR103C,YMR321C,YCL042W,YLL020C,YPL240C,YBR126C,YMR173W-A,YGR264C,YJL077C,YLR170C,YDR011W,YLR345W,YBL005W,YNR007C,YPL211W,YKL098W,YDR339C,YGR130C,YML100W,YOR224C'
+target_gene: null
+held_out_block: null # example value: null, 0
+start_gene_idx: null
+end_gene_idx: null
+
+
+split_intervention: 1 # number of envs to split wihtin intervention data 
+
+screen:
+  method: 'lassocv' #'lasso' # if null then do not screen
+  p_max: 10
+  
+  lasso:
+    alpha: 0.001
+    include_intercept: True
+  
+  lassocv:
+    nfolds: 5
+    alphas: [0.1,0.05,0.01,0.005,0.001]
+
+
+
+
+run_icp: True
+icp:
+  p_max: null
+  alpha: 0.01
+  alpha_adjust_factor: null # adjust alpha to alpha/alpha_adjust_factor
+  val:
+    alpha: [0.1,0.05,0.01,0.005,0.001]
+
+
+run_eills: True
+eills:
+  include_intercept: True
+  gamma: [1, 25, 50, 75, 100] # 36 is the default choice in their code base. enter either a single value or a list of values
+
+
+run_hidden_icp: True
+hidden_icp:
+  include_intercept: True
+  alpha: 0.01
+  alpha_adjust_factor: null # adjust alpha to alpha/alpha_adjust_factor
+  val:
+    alpha: [0.1,0.05,0.01,0.005,0.001]
+
+run_bip_exact: True
+bip_exact:
+  include_intercept: True
+  keep_intercept: True
+  analytical_p_max: 10  # exculding the (potential) intercept
+  marginal_threshold: 0.5
+  vectorize: False
+  val:
+    marginal_threshold: [0.5,0.6,0.7,0.8,0.9,0.95]
+
+run_marginal: True
+marginal:
+  alpha: 0.01
+
+run_lassocv: True
+# the config is under screen.lassocv
+
+run_vi: True
+vi:
+  save_dir: null # will be specified in the code
+  pi:
+    include_intercept: True
+    keep_intercept: True
+
+  opt:
+    seed: ${alg_seed}
+  
+    vectorize: True
+    init_type: 'fix_sigma'
+    init_sigma: 0.02
+
+    # precompute feature statistics
+    precompute: True
+
+    # discrete gradient estimator
+    grad_type: 'u2g' # 'u2g' or 'reinforce'
+
+    M: 10
+    niters: 10000
+
+    lr: 1.0
+    optimizer: 'sgd'
+    lr_scheduler: 'cyclic' # 'cosine', 'cosine_restart', 'cyclic', 'constant'
+
+    # for cyclic lr scheduler
+    cyclic_config:
+      type: 'triangular2' # 'triangular' or 'triangular2' or 'exp_range'
+      base_lr: 0.5
+      max_lr: 10
+      step_size: 500
+      gamma: 0.99994
+
+  loss:
+    erm_reg: 0.0
+    l0_reg: 0.0
+    kl_reg: 1.0 
+
+    null_loss: 1
+    full_loss: 1
+    set_null_loss: False
+    set_full_loss: False
+
+    max_p_loss: 1
+    set_max_p_loss: True
+    max_p: 200 # number of max features to consider
+
+    use_analytic_kl_prob: 0.5 
+
+    # how to estimate the variant parameters, choose between 'separate', 'pool', 'constant'
+    estimate_var_type: 'separate'
+
+  print_every: 100
+  save_every: 1000
+  compute_analytical: False
+  fit: True
+
+  use_wandb: False
+  wandb_project_base: 'test-sweep'
+  wandb_project: null # specified in the code
+  wandb_run_name: null
+  wandb_feature_dim_to_track: null
+
+  plot_sigma: False
+  save_phi_trace: False
+  save_phi: False
+
+  val:
+    marginal_threshold: [0.5,0.6,0.7,0.8,0.9]
+

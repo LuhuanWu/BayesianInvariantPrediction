@@ -1,0 +1,25 @@
+# ignore all __pycache__ directories
+**/__pycache__/
+
+# ignore all .pyc files
+**/*.pyc
+
+# ignore all .pyo files
+**/*.pyo
+
+# ignore all .pyd files
+**/*.pyd
+
+# ignore all .pyw files
+
+# ignore all directories and subdirectories with output*
+**/output*/
+
+# ignore all directories and subdirectories with wandb*
+**/wandb*/
+
+# ignore all directories and subdirectories with .hydra*
+**/.hydra*/
+
+# ignore all directories and subdirectories with .git*
+**/.git*/

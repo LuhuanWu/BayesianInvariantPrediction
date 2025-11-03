@@ -1,0 +1,13 @@
+"p": 50
+"positive_n_invariant": True
+"max_invariant_features": 10
+
+# observation setting:
+"coeff_lb": 0.1 #0.1, ..., 2 # lower bound of the coefficient in absolute value if activated
+"coeff_diff": 0.6 #0.1, ..., 1 # the difference between the upper and lower bound of coefficient in absolute value if activated
+"act_prob": 0.8 #0.5, #0.1, #0.3,  #1.0, # the probability of the coefficient is non-zero
+"noise_level_min": 0.1 #0.1, 0.2, ...,2
+"noise_level_max": 0.2 #0.1, 0.2, ...,2
+
+# for intervention setting
+keep_obs_sparsity_structure: False

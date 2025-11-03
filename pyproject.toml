@@ -1,0 +1,36 @@
+#[build-system]
+# These fields are typically placed in pyproject.toml. Since you requested
+# pyproject.toml, we mirror the relevant settings for src-layout package discovery.
+
+[build-system]
+requires = [
+  "setuptools>=61.0"
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bip"
+version = "0.1.0"
+description = ""
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "" }
+dependencies = [
+  "numpy",
+  "torch",
+  "matplotlib",
+  "omegaconf",
+  "wandb",
+]
+
+# Setuptools configuration to use the src/ layout and include all bip packages
+[tool.setuptools]
+package-dir = { "" = "src" }
+```
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["bip*"]
+exclude = []
+namespaces = false
+
+

@@ -1,0 +1,37 @@
+[build-system]
+requires = [
+  "setuptools>=61.0"
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bip-predessors"
+version = "0.1.0"
+description = "Baseline methods (eills, causal_dantzig, causalicp) for comparison with bip"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "" }
+
+# Runtime dependencies inferred from imports
+dependencies = [
+  "numpy",
+  "scipy",
+  "pandas",
+  "termcolor",
+  "sempler; python_version >= '3.8'",  # used in tests/generation scripts
+]
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = [
+  "eills*",
+  "causal_dantzig*",
+  "causalicp*",
+]
+exclude = []
+namespaces = false
+
+

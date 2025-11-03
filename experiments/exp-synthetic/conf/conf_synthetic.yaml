@@ -1,0 +1,71 @@
+save_dir: './output/linear-test-0523' 
+
+# will be specified in the code
+pi:
+  include_intercept: True
+  keep_intercept: True
+
+opt:
+  seed: 10
+
+  vectorize: True
+  init_sigma: null # will be specified in the code
+
+  # precompute feature statistics
+  precompute: True
+
+  # discrete gradient estimator
+  grad_type: 'u2g' # 'u2g' or 'reinforce'
+
+  M: 20
+  niters: 2000 #10000
+
+  lr: 1.0
+  optimizer: 'sgd'
+  lr_scheduler: 'cyclic' # 'cosine', 'cosine_restart', 'cyclic', 'constant'
+
+  # for cyclic lr scheduler
+  cyclic_config:
+    type: 'triangular' # 'triangular' or 'triangular2' or 'exp_range'
+    base_lr: 1.0
+    max_lr: 10
+    step_size: 500
+    gamma: 0.99994
+    # following not being used
+    stop_frac: 0.8
+    decay_frac: 0.9
+    decay_rate: 0.5
+
+loss:
+  erm_reg: 0.0
+  l0_reg: 0.0
+  kl_reg: 1.0 
+
+  null_loss: 1
+  full_loss: 1
+  set_null_loss: False
+  set_full_loss: False
+
+  max_p_loss: 1
+  set_max_p_loss: True
+  max_p: 200 # number of max features to consider
+
+  use_analytic_kl_prob: 1.0 #0.5 
+
+  # how to estimate the variant parameters, choose between 'separate', 'pool', 'constant'
+  estimate_var_type: 'separate'
+
+print_every: 100
+save_every: 1000
+compute_analytical: False
+fit: True
+
+use_wandb: False
+wandb_project_base: 'bip-test'
+wandb_project: null # specified in the code
+wandb_run_name: null
+wandb_feature_dim_to_track: null
+
+plot_sigma: False
+save_phi_trace: False
+save_phi: False
